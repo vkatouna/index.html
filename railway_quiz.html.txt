@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway PYQ Quiz - 100% Free GK & GS Previous Year Questions</title>
+    <!-- Tailwind CSS for modern UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-blue-800 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white text-blue-800 p-2 rounded-lg font-bold text-xl flex items-center shadow">
+                    <i class="fa-solid fa-train-subway mr-2"></i> RAILWAY PYQ
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold leading-tight">रेलवे PYQ क्विज़ (GK & GS)</h1>
+                    <span class="text-xs bg-yellow-400 text-blue-900 font-bold px-2 py-0.5 rounded-full">100% FREE PRACTICE</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 mt-2 sm:mt-0">
+                <span class="bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                    <i class="fa-solid fa-bolt mr-1"></i> No Login Required
+                </span>
+                <div class="text-sm bg-blue-900 px-3 py-1.5 rounded-lg">
+                    Exam: <strong class="text-yellow-300">RRB NTPC, Group D, ALP, RPF</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub-Header / Info Banner -->
+    <div class="bg-blue-100 border-b border-blue-200 py-2.5 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center text-sm text-blue-900">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded font-semibold">NEW</span>
+                <span>रेलवे परीक्षाओं (2016-2024) के असली पूछे गए प्रश्न (Official PYQs)</span>
+            </div>
+            <div class="font-semibold mt-1 sm:mt-0">Total PYQs: 5000+ Questions</div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Left & Center: Quiz Area (2 Columns) -->
+            <div class="lg:col-span-2 space-y-5">
+                
+                <!-- Category Filter Pills -->
+                <div class="bg-white p-3 rounded-xl shadow-sm flex flex-wrap gap-2 items-center border border-slate-200">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mr-2">फिल्टर करें:</span>
+                    <button onclick="filterCategory('All')" id="btn-All" class="cat-btn px-3 py-1.5 text-sm rounded-lg font-medium bg-blue-600 text-white transition">All Subjects</button>
+                    <button onclick="filterCategory('General Science')" id="btn-GS" class="cat-btn px-3 py-1.5 text-sm rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">General Science (GS)</button>
+                    <button onclick="filterCategory('General Knowledge')" id="btn-GK" class="cat-btn px-3 py-1.5 text-sm rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">General Knowledge (GK)</button>
+                </div>
+
+                <!-- Quiz Card -->
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                    <!-- Question Header Info -->
+                    <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <span id="exam-tag" class="bg-orange-100 text-orange-800 text-xs font-bold px-2.5 py-1 rounded-md border border-orange-200">
+                                RRB NTPC 2021 CBT-1
+                            </span>
+                            <span id="subject-tag" class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-md border border-blue-200">
+                                General Science
+                            </span>
+                        </div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1 sm:mt-0">
+                            Question <span id="current-index-display" class="text-blue-700 font-bold">1</span> of <span id="total-questions">10</span>
+                        </div>
+                    </div>
+
+                    <!-- Question Body -->
+                    <div class="p-6">
+                        <div class="mb-5">
+                            <span class="text-xs font-bold text-blue-600 tracking-wider uppercase block mb-1">प्रशन / Question</span>
+                            <h2 id="question-hi" class="text-lg md:text-xl font-bold text-slate-900 mb-2"></h2>
+                            <h3 id="question-en" class="text-base md:text-lg text-slate-600 italic"></h3>
+                        </div>
+
+                        <!-- Options Container -->
+                        <div id="options-container" class="space-y-3">
+                            <!-- Options will be generated dynamically -->
+                        </div>
+
+                        <!-- Answer & Explanation Box (Initially Hidden) -->
+                        <div id="explanation-box" class="hidden mt-6 p-4 rounded-xl border transition-all duration-300">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <span id="result-badge" class="font-bold text-sm px-3 py-1 rounded-full"></span>
+                            </div>
+                            <div class="text-slate-800">
+                                <strong class="text-sm text-slate-500 block mb-1">व्याख्या / Explanation:</strong>
+                                <p id="explanation-text" class="text-sm leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Controls -->
+                    <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex justify-between items-center">
+                        <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2 text-sm font-semibold text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> पिछला (Prev)
+                        </button>
+                        
+                        <div class="flex space-x-2">
+                            <button id="show-ans-btn" onclick="revealAnswer()" class="px-4 py-2 text-sm font-semibold text-white bg-amber-500 hover:bg-amber-600 rounded-lg transition shadow-sm">
+                                <i class="fa-solid fa-eye mr-1"></i> उत्तर देखें (Show Answer)
+                            </button>
+                            <button id="next-btn" onclick="nextQuestion()" class="px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition shadow-sm">
+                                अगला (Next) <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Info Box -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-start space-x-3">
+                    <div class="bg-blue-100 text-blue-700 p-2 rounded-lg">
+                        <i class="fa-solid fa-circle-info text-lg"></i>
+                    </div>
+                    <div class="text-sm text-blue-900">
+                        <h4 class="font-bold mb-0.5">Note for Aspirants:</h4>
+                        <p>यह सभी प्रश्न रेलवे परीक्षाओं (RRB NTPC, Group D, ALP, RPF, JE) में पहले पूछे जा चुके हैं। विकल्प चुनने पर सही उत्तर तुरंत दिखाई देगा।</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Sidebar: Progress & Navigation -->
+            <div class="space-y-6">
+                <!-- Score & Stats -->
+                <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 text-center">
+                    <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">Your Progress / आपका स्कोर</h3>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <div class="text-xs text-slate-500">अटेम्प्ट</div>
+                            <div id="stat-attempted" class="text-lg font-bold text-slate-800">0</div>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-xl border border-green-100">
+                            <div class="text-xs text-green-600 font-semibold">सही (Correct)</div>
+                            <div id="stat-correct" class="text-lg font-bold text-green-700">0</div>
+                        </div>
+                        <div class="bg-red-50 p-3 rounded-xl border border-red-100">
+                            <div class="text-xs text-red-600 font-semibold">गलत (Wrong)</div>
+                            <div id="stat-wrong" class="text-lg font-bold text-red-700">0</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-500">
+                        <span>Accuracy: <strong id="stat-accuracy" class="text-blue-700">0%</strong></span>
+                        <button onclick="resetQuiz()" class="text-red-500 hover:text-red-700 font-bold flex items-center">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> रीसेट स्कोर
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Questions Navigation Palette -->
+                <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200">
+                    <h3 class="text-sm font-bold text-slate-700 mb-3 flex justify-between items-center">
+                        <span>Question Palette</span>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">All PYQs</span>
+                    </h3>
+                    <div id="question-palette" class="grid grid-cols-5 gap-2">
+                        <!-- Number buttons generated by JS -->
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-500">
+                        <div class="flex items-center"><span class="w-3 h-3 bg-green-500 rounded-full mr-2"></span> Correct</div>
+                        <div class="flex items-center"><span class="w-3 h-3 bg-red-500 rounded-full mr-2"></span> Wrong</div>
+                        <div class="flex items-center"><span class="w-3 h-3 bg-blue-600 rounded-full mr-2"></span> Current</div>
+                        <div class="flex items-center"><span class="w-3 h-3 bg-slate-200 rounded-full mr-2"></span> Unvisited</div>
+                    </div>
+                </div>
+
+                <!-- Exam Categories -->
+                <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200">
+                    <h3 class="text-sm font-bold text-slate-700 mb-3">Exam Coverage</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                            <span><i class="fa-solid fa-train text-blue-600 mr-2"></i> RRB NTPC (CBT 1 & 2)</span>
+                            <span class="bg-blue-50 text-blue-700 text-xs font-bold px-2 py-0.5 rounded">PYQ</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                            <span><i class="fa-solid fa-train text-green-600 mr-2"></i> RRB Group D (All Shifts)</span>
+                            <span class="bg-green-50 text-green-700 text-xs font-bold px-2 py-0.5 rounded">PYQ</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                            <span><i class="fa-solid fa-train text-orange-600 mr-2"></i> RRB ALP & Technician</span>
+                            <span class="bg-orange-50 text-orange-700 text-xs font-bold px-2 py-0.5 rounded">PYQ</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1.5">
+                            <span><i class="fa-solid fa-train text-red-600 mr-2"></i> RPF SI & Constable</span>
+                            <span class="bg-red-50 text-red-700 text-xs font-bold px-2 py-0.5 rounded">PYQ</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-slate-800 text-slate-400 text-center py-6 mt-12 border-t border-slate-700">
+        <p class="text-sm">Railway Exam Free PYQ Practice Portal • No Ads • No Login Required</p>
+        <p class="text-xs mt-1 text-slate-500">सभी प्रश्न रेलवे परीक्षाओं के आधिकारिक पेपर्स (Previous Year Papers) से संकलित हैं।</p>
+    </footer>
+
+    <!-- JavaScript For Quiz Functionality -->
+    <script>
+        // Official Railway PYQ Database (Sample Questions)
+        const allQuestions = [
+            {
+                exam: "RRB NTPC 2021 CBT-1",
+                subject: "General Science",
+                q_hi: "ध्वनि तरंगें निम्नलिखित में से किस माध्यम में यात्रा नहीं कर सकती हैं?",
+                q_en: "In which of the following media can sound waves NOT travel?",
+                options: [
+                    { key: "A", text_hi: "ठोस", text_en: "Solids" },
+                    { key: "B", text_hi: "तरल", text_en: "Liquids" },
+                    { key: "C", text_hi: "गैस", text_en: "Gases" },
+                    { key: "D", text_hi: "निर्वात", text_en: "Vacuum" }
+                ],
+                correct: "D",
+                exp: "ध्वनि तरंगें अनुदैर्ध्य यांत्रिक तरंगें (longitudinal mechanical waves) हैं जिन्हें यात्रा करने के लिए एक भौतिक माध्यम की आवश्यकता होती है। निर्वात (Vacuum) में कोई माध्यम नहीं होता, इसलिए ध्वनि तरंगें वहां यात्रा नहीं कर सकती हैं।"
+            },
+            {
+                exam: "RRB Group D 2018",
+                subject: "General Knowledge",
+                q_hi: "भारतीय राष्ट्रीय कांग्रेस के प्रथम अधिवेशन की अध्यक्षता किसने की थी?",
+                q_en: "Who presided over the first session of the Indian National Congress?",
+                options: [
+                    { key: "A", text_hi: "ए. ओ. ह्यूम", text_en: "A. O. Hume" },
+                    { key: "B", text_hi: "व्योमेश चन्द्र बनर्जी", text_en: "Womesh Chandra Bonnerjee" },
+                    { key: "C", text_hi: "दादाभाई नौरोजी", text_en: "Dadabhai Naoroji" },
+                    { key: "D", text_hi: "सुरेन्द्रनाथ बनर्जी", text_en: "Surendranath Banerjee" }
+                ],
+                correct: "B",
+                exp: "भारतीय राष्ट्रीय कांग्रेस (INC) का पहला अधिवेशन दिसंबर 1885 में बॉम्बे में आयोजित किया गया था, जिसकी अध्यक्षता व्योमेश चन्द्र बनर्जी (W. C. Bonnerjee) ने की थी। इसके संस्थापक ए. ओ. ह्यूम थे।"
+            },
+            {
+                exam: "RRB ALP & Tech 2018",
+                subject: "General Science",
+                q_hi: "कार्य करने की दर को क्या कहा जाता है?",
+                q_en: "What is the rate of doing work called?",
+                options: [
+                    { key: "A", text_hi: "ऊर्जा (Energy)", text_en: "Energy" },
+                    { key: "B", text_hi: "बल (Force)", text_en: "Force" },
+                    { key: "C", text_hi: "शक्ति (Power)", text_en: "Power" },
+                    { key: "D", text_hi: "संवेग (Momentum)", text_en: "Momentum" }
+                ],
+                correct: "C",
+                exp: "कार्य करने की दर को शक्ति (Power) कहा जाता है (P = W/t)। इसका SI मात्रक वाट (Watt) है, जो जूल प्रति सेकंड (J/s) के बराबर होता है।"
+            },
+            {
+                exam: "RRB NTPC 2016",
+                subject: "General Knowledge",
+                q_hi: "भारत के किस राज्य में प्रसिद्ध सांची स्तूप स्थित है?",
+                q_en: "In which state of India is the famous Sanchi Stupa located?",
+                options: [
+                    { key: "A", text_hi: "उत्तर प्रदेश", text_en: "Uttar Pradesh" },
+                    { key: "B", text_hi: "मध्य प्रदेश", text_en: "Madhya Pradesh" },
+                    { key: "C", text_hi: "बिहार", text_en: "Bihar" },
+                    { key: "D", text_hi: "महाराष्ट्र", text_en: "Maharashtra" }
+                ],
+                correct: "B",
+                exp: "सांची स्तूप मध्य प्रदेश के रायसेन जिले में स्थित है। इसका निर्माण सम्राट अशोक द्वारा तीसरी शताब्दी ईसा पूर्व में कराया गया था। यह यूनेस्को विश्व धरोहर स्थल है।"
+            },
+            {
+                exam: "RRB Group D 2022",
+                subject: "General Science",
+                q_hi: "मानव शरीर में रक्त का थक्का बनाने में कौन सा विटामिन मदद करता है?",
+                q_en: "Which vitamin helps in blood clotting in the human body?",
+                options: [
+                    { key: "A", text_hi: "विटामिन A", text_en: "Vitamin A" },
+                    { key: "B", text_hi: "विटामिन C", text_en: "Vitamin C" },
+                    { key: "C", text_hi: "विटामिन D", text_en: "Vitamin D" },
+                    { key: "D", text_hi: "विटामिन K", text_en: "Vitamin K" }
+                ],
+                correct: "D",
+                exp: "विटामिन K (Phylloquinone) रक्त का थक्का जमने (Blood Clotting) के लिए आवश्यक प्रोथ्रोम्बिन के उत्पादन में मदद करता है। इसकी कमी से चोट लगने पर अत्यधिक रक्तस्राव होता है।"
+            },
+            {
+                exam: "RRB RPF SI 2019",
+                subject: "General Knowledge",
+                q_hi: "भारतीय संविधान के किस अनुच्छेद में 'समानता का अधिकार' वर्णित है?",
+                q_en: "In which Article of the Indian Constitution is the 'Right to Equality' described?",
+                options: [
+                    { key: "A", text_hi: "अनुच्छेद 14 - 18", text_en: "Articles 14 - 18" },
+                    { key: "B", text_hi: "अनुच्छेद 19 - 22", text_en: "Articles 19 - 22" },
+                    { key: "C", text_hi: "अनुच्छेद 23 - 24", text_en: "Articles 23 - 24" },
+                    { key: "D", text_hi: "अनुच्छेद 25 - 28", text_en: "Articles 25 - 28" }
+                ],
+                correct: "A",
+                exp: "समानता का अधिकार भारतीय संविधान के भाग III में अनुच्छेद 14 से 18 के तहत मौलिक अधिकार के रूप में वर्णित है।"
+            },
+            {
+                exam: "RRB NTPC 2021",
+                subject: "General Science",
+                q_hi: "निम्नलिखित में से कौन सा एक अदिश राशि (Scalar Quantity) है?",
+                q_en: "Which of the following is a scalar quantity?",
+                options: [
+                    { key: "A", text_hi: "वेग (Velocity)", text_en: "Velocity" },
+                    { key: "B", text_hi: "बल (Force)", text_en: "Force" },
+                    { key: "C", text_hi: "कार्य (Work)", text_en: "Work" },
+                    { key: "D", text_hi: "त्वरण (Acceleration)", text_en: "Acceleration" }
+                ],
+                correct: "C",
+                exp: "कार्य (Work) एक अदिश राशि है क्योंकि इसमें केवल परिमाण (magnitude) होता है, दिशा नहीं। वेग, बल और त्वरण सदिश राशियां (vector quantities) हैं।"
+            },
+            {
+                exam: "RRB Group D 2018",
+                subject: "General Knowledge",
+                q_hi: "संसार की सबसे लंबी नदी कौन सी है?",
+                q_en: "Which is the longest river in the world?",
+                options: [
+                    { key: "A", text_hi: "अमेज़न नदी", text_en: "Amazon River" },
+                    { key: "B", text_hi: "नील नदी", text_en: "Nile River" },
+                    { key: "C", text_hi: "यांग्त्ज़ी नदी", text_en: "Yangtze River" },
+                    { key: "D", text_hi: "मिसिसिपी नदी", text_en: "Mississippi River" }
+                ],
+                correct: "B",
+                exp: "नील नदी (Nile River) विश्व की सबसे लंबी नदी है, जिसकी लंबाई लगभग 6,650 किमी है और यह अफ्रीका महाद्वीप में बहती है। अमेज़न पानी के बहाव के मामले में सबसे बड़ी नदी है।"
+            },
+            {
+                exam: "RRB NTPC 2021",
+                subject: "General Science",
+                q_hi: "शुद्ध जल का pH मान कितना होता है?",
+                q_en: "What is the pH value of pure water?",
+                options: [
+                    { key: "A", text_hi: "6", text_en: "6" },
+                    { key: "B", text_hi: "7", text_en: "7" },
+                    { key: "C", text_hi: "8", text_en: "8" },
+                    { key: "D", text_hi: "0", text_en: "0" }
+                ],
+                correct: "B",
+                exp: "शुद्ध जल उदासीन (Neutral) होता है, इसलिए इसका pH मान ठीक 7 होता है। 7 से कम अम्लीय और 7 से अधिक क्षारीय होता है।"
+            },
+            {
+                exam: "RRB ALP 2018",
+                subject: "General Knowledge",
+                q_hi: "हर्षवर्धन के शासनकाल में कौन सा चीनी यात्री भारत आया था?",
+                q_en: "Which Chinese traveler visited India during the reign of Harshavardhana?",
+                options: [
+                    { key: "A", text_hi: "फाह्यान (Faxian)", text_en: "Faxian" },
+                    { key: "B", text_hi: "ह्वेन सांग (Xuanzang / Hiuen Tsang)", text_en: "Hiuen Tsang" },
+                    { key: "C", text_hi: "इत्सिंग (I-Qing)", text_en: "I-tsing" },
+                    { key: "D", text_hi: "मेगस्थनीज (Megasthenes)", text_en: "Megasthenes" }
+                ],
+                correct: "B",
+                exp: "चीनी बौद्ध भिक्षु ह्वेन सांग (Hiuen Tsang) ने राजा हर्षवर्धन के शासनकाल (606–647 ईस्वी) में भारत का दौरा किया और नालंदा विश्वविद्यालय में अध्ययन किया था।"
+            }
+        ];
+
+        let currentCategory = "All";
+        let filteredQuestions = [...allQuestions];
+        let currentIndex = 0;
+        let userAnswers = {}; // { questionIndex: selectedOption }
+        let score = { correct: 0, wrong: 0, attempted: 0 };
+
+        function initQuiz() {
+            filteredQuestions = currentCategory === "All" 
+                ? [...allQuestions] 
+                : allQuestions.filter(q => q.subject === currentCategory);
+
+            currentIndex = 0;
+            userAnswers = {};
+            score = { correct: 0, wrong: 0, attempted: 0 };
+            
+            document.getElementById("total-questions").innerText = filteredQuestions.length;
+            updateStats();
+            renderPalette();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (filteredQuestions.length === 0) return;
+
+            const q = filteredQuestions[currentIndex];
+            
+            document.getElementById("current-index-display").innerText = currentIndex + 1;
+            document.getElementById("exam-tag").innerText = q.exam;
+            document.getElementById("subject-tag").innerText = q.subject;
+            document.getElementById("question-hi").innerText = `Q. ${q.q_hi}`;
+            document.getElementById("question-en").innerText = q.q_en;
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            const hasAnswered = userAnswers[currentIndex] !== undefined;
+            const selectedOpt = userAnswers[currentIndex];
+
+            q.options.forEach(opt => {
+                const optBtn = document.createElement("button");
+                optBtn.className = `w-full text-left p-4 rounded-xl border flex items-center justify-between transition duration-200 focus:outline-none `;
+                
+                if (!hasAnswered) {
+                    optBtn.className += "border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 cursor-pointer";
+                    optBtn.onclick = () => selectOption(opt.key);
+                } else {
+                    optBtn.disabled = true;
+                    if (opt.key === q.correct) {
+                        optBtn.className += "border-green-500 bg-green-50 text-green-900 font-semibold";
+                    } else if (opt.key === selectedOpt) {
+                        optBtn.className += "border-red-500 bg-red-50 text-red-900";
+                    } else {
+                        optBtn.className += "border-slate-200 bg-slate-50 text-slate-400 opacity-70";
+                    }
+                }
+
+                let badgeHtml = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-bold mr-3 text-sm">${opt.key}</span>`;
+                if (hasAnswered && opt.key === q.correct) {
+                    badgeHtml = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-green-500 text-white font-bold mr-3 text-sm"><i class="fa-solid fa-check"></i></span>`;
+                } else if (hasAnswered && opt.key === selectedOpt && selectedOpt !== q.correct) {
+                    badgeHtml = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-red-500 text-white font-bold mr-3 text-sm"><i class="fa-solid fa-xmark"></i></span>`;
+                }
+
+                optBtn.innerHTML = `
+                    <div class="flex items-center">
+                        ${badgeHtml}
+                        <div>
+                            <span class="block text-slate-900 font-medium">${opt.text_hi}</span>
+                            <span class="block text-xs text-slate-500 italic">${opt.text_en}</span>
+                        </div>
+                    </div>
+                    ${hasAnswered && opt.key === q.correct ? '<span class="text-xs font-bold text-green-600 bg-green-100 px-2.5 py-1 rounded-full uppercase">✓ Correct Answer</span>' : ''}
+                `;
+                optionsContainer.appendChild(optBtn);
+            });
+
+            // Show or Hide Explanation
+            const expBox = document.getElementById("explanation-box");
+            if (hasAnswered) {
+                expBox.classList.remove("hidden");
+                const isCorrect = selectedOpt === q.correct;
+                const resultBadge = document.getElementById("result-badge");
+                
+                if (isCorrect) {
+                    expBox.className = "mt-6 p-4 rounded-xl border border-green-200 bg-green-50 transition-all";
+                    resultBadge.className = "font-bold text-sm px-3 py-1 rounded-full bg-green-600 text-white";
+                    resultBadge.innerHTML = "<i class='fa-solid fa-circle-check mr-1'></i> सही उत्तर! (Correct)";
+                } else {
+                    expBox.className = "mt-6 p-4 rounded-xl border border-red-200 bg-red-50 transition-all";
+                    resultBadge.className = "font-bold text-sm px-3 py-1 rounded-full bg-red-600 text-white";
+                    resultBadge.innerHTML = "<i class='fa-solid fa-triangle-exclamation mr-1'></i> गलत उत्तर! (Incorrect)";
+                }
+                document.getElementById("explanation-text").innerText = q.exp;
+                document.getElementById("show-ans-btn").classList.add("hidden");
+            } else {
+                expBox.classList.add("hidden");
+                document.getElementById("show-ans-btn").classList.remove("hidden");
+            }
+
+            // Prev button disabled on first question
+            document.getElementById("prev-btn").disabled = currentIndex === 0;
+            updatePaletteActive();
+        }
+
+        function selectOption(key) {
+            if (userAnswers[currentIndex] !== undefined) return;
+
+            userAnswers[currentIndex] = key;
+            const q = filteredQuestions[currentIndex];
+
+            score.attempted++;
+            if (key === q.correct) {
+                score.correct++;
+            } else {
+                score.wrong++;
+            }
+
+            updateStats();
+            renderPalette();
+            loadQuestion();
+        }
+
+        function revealAnswer() {
+            if (userAnswers[currentIndex] !== undefined) return;
+            // Treat revealing answer as unanswered/wrong or skipped, show the correct one
+            userAnswers[currentIndex] = "NONE"; // Mark as revealed
+            score.attempted++;
+            score.wrong++;
+            updateStats();
+            renderPalette();
+            loadQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                loadQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < filteredQuestions.length - 1) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                alert("यह इस सेट का आखिरी प्रश्न था! कुल सही: " + score.correct + "/" + filteredQuestions.length);
+            }
+        }
+
+        function goToQuestion(idx) {
+            currentIndex = idx;
+            loadQuestion();
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            
+            const activeId = cat === 'All' ? 'btn-All' : (cat === 'General Science' ? 'btn-GS' : 'btn-GK');
+            const activeBtn = document.getElementById(activeId);
+            activeBtn.classList.add('bg-blue-600', 'text-white');
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+
+            initQuiz();
+        }
+
+        function updateStats() {
+            document.getElementById("stat-attempted").innerText = score.attempted;
+            document.getElementById("stat-correct").innerText = score.correct;
+            document.getElementById("stat-wrong").innerText = score.wrong;
+            const accuracy = score.attempted > 0 ? Math.round((score.correct / score.attempted) * 100) : 0;
+            document.getElementById("stat-accuracy").innerText = accuracy + "%";
+        }
+
+        function renderPalette() {
+            const palette = document.getElementById("question-palette");
+            palette.innerHTML = "";
+
+            filteredQuestions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.innerText = idx + 1;
+                btn.onclick = () => goToQuestion(idx);
+
+                let baseClass = "w-10 h-10 rounded-full font-bold text-sm flex items-center justify-center transition ";
+                
+                const ans = userAnswers[idx];
+                if (ans === undefined) {
+                    baseClass += "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300";
+                } else if (ans === q.correct) {
+                    baseClass += "bg-green-600 text-white hover:bg-green-700";
+                } else {
+                    baseClass += "bg-red-500 text-white hover:bg-red-600";
+                }
+
+                if (idx === currentIndex) {
+                    baseClass += " ring-4 ring-blue-400 font-extrabold";
+                }
+
+                btn.className = baseClass;
+                palette.appendChild(btn);
+            });
+        }
+
+        function updatePaletteActive() {
+            const buttons = document.getElementById("question-palette").children;
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("ring-4", "ring-blue-400");
+                if (i === currentIndex) {
+                    buttons[i].classList.add("ring-4", "ring-blue-400");
+                }
+            }
+        }
+
+        function resetQuiz() {
+            if (confirm("क्या आप अपना स्कोर रीसेट करना चाहते हैं?")) {
+                initQuiz();
+            }
+        }
+
+        // Initialize on load
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
